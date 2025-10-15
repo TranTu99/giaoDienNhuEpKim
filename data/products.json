@@ -1,0 +1,65 @@
+[
+  {
+    "id": "sp001",
+    "name": "Nhũ ép kim",
+    "image": "images/nhuepkim.jpg",
+    "price": 150000,
+    "description": "Nhũ ép kim chất lượng cao, bền màu, thích hợp cho nhiều ứng dụng in ấn.",
+    "sizes": ["10cm", "20cm", "30cm"],
+    "colors": ["Vàng", "Bạc", "Đỏ"]
+  },
+  {
+    "id": "sp002",
+    "name": "Màng bopp nhiệt có keo",
+    "image": "images/mangbopp.png",
+    "price": 250000,
+    "description": "Màng BOPP nhiệt có keo, độ bám dính tốt, trong suốt, bảo vệ bề mặt sản phẩm.",
+    "sizes": ["50cm", "100cm"],
+    "colors": ["Trong suốt"]
+  },
+  {
+    "id": "sp003",
+    "name": "Màng Matalized Pet",
+    "image": "images/matalized.jpg",
+    "price": 300000,
+    "description": "Màng Matalized PET với độ phản chiếu cao, tạo hiệu ứng kim loại sang trọng cho bao bì.",
+    "sizes": ["60cm", "120cm"],
+    "colors": ["Bạc", "Vàng"]
+  },
+  {
+    "id": "sp004",
+    "name": "Máy cán màn nhiệt tự động",
+    "image": "images/maycanmangtudong.jpg",
+    "price": 50000000,
+    "description": "Máy cán màn nhiệt tự động, năng suất cao, vận hành ổn định, phù hợp cho sản xuất công nghiệp.",
+    "sizes": ["Máy nhỏ","máy Lớn"],
+    "colors": []
+  },
+  {
+    "id": "sp005",
+    "name": "Máy cán màn nhiệt bán tự động",
+    "image": "images/maycanmangbantudong.jpg",
+    "price": 30000000,
+    "description": "Máy cán màn nhiệt bán tự động, dễ sử dụng, tiết kiệm chi phí, lý tưởng cho các xưởng in vừa và nhỏ.",
+    "sizes": ["Máy nhỏ","máy Lớn"],
+    "colors": []
+  },
+  {
+    "id": "sp006",
+    "name": "Màng bảy màu",
+    "image": "images/mangbaymau.jpg",
+    "price": 180000,
+    "description": "Màng bảy màu tạo hiệu ứng quang học độc đáo, bắt mắt, tăng tính thẩm mỹ cho sản phẩm.",
+    "sizes": ["40cm", "80cm"],
+    "colors": ["Đa sắc"]
+  },
+  {
+    "id": "sp007",
+    "name": "Màng nhiệt nhung",
+    "image": "images/mangnhietnhung.png",
+    "price": 220000,
+    "description": "Màng nhiệt nhung mang lại cảm giác mềm mại, sang trọng khi chạm vào, tăng giá trị cho bao bì cao cấp.",
+    "sizes": ["50cm", "100cm"],
+    "colors": ["Đen", "Trắng", "Nâu","Xanh"]
+  }
+]

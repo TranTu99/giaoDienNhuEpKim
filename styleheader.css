@@ -1,0 +1,314 @@
+/* style.css */
+
+/* --- Biến CSS chung --- */
+:root {
+    --primary-color: #007bff; /* Màu xanh dương chủ đạo, tươi mát */
+    --secondary-color: #e0f2ff; /* Màu xanh dương rất nhạt, gần trắng, làm nền cho các hiệu ứng hover/active */
+    --text-color: #333333; /* Màu chữ chính, dễ đọc */
+    --header-bg-start: #ffffff; /* Nền header bắt đầu bằng màu trắng tinh khiết */
+    --header-bg-end: #f0f8ff; /* Nền header kết thúc bằng màu xanh nhạt nhẹ nhàng, tạo độ chuyển */
+    --header-height: 70px; /* Chiều cao cố định của header */
+    --border-radius-common: 10px; /* Bo góc mềm mại hơn */
+    --transition-speed: 0.4s ease-in-out; /* Tăng tốc độ chuyển động mượt mà hơn */
+    --button-min-width: 110px; /* Chiều rộng tối thiểu chung cho các nút */
+    --button-padding-x: 1.5rem; /* Padding ngang chung cho các nút */
+}
+
+/* Áp dụng font chữ cho toàn bộ body và mặc định cho các phần tử */
+body {
+    font-family: 'Open Sans', sans-serif; /* Font chính cho nội dung và các phần tử mặc định */
+    color: var(--text-color);
+    margin: 0;
+    padding-top: var(--header-height);
+    background-color: #fcfcfc;
+    line-height: 1.6;
+}
+
+/* --- Header / Navbar --- */
+header {
+    background: linear-gradient(to right, var(--header-bg-start), var(--header-bg-end));
+    border-bottom: 1px solid #cce5ff; /* Viền dưới màu xanh dương nhạt hơn */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Giảm độ đậm của box-shadow */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    min-height: var(--header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    backdrop-filter: blur(5px) saturate(120%);
+    -webkit-backdrop-filter: blur(5px) saturate(120%);
+}
+
+.navbar {
+    width: 100%;
+    padding: 0;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    padding: 0;
+    margin-right: 2.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand img {
+    height: 60px;
+    width: auto;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.2)); /* Điều chỉnh drop-shadow cho phù hợp màu sáng */
+    transition: transform var(--transition-speed), filter var(--transition-speed);
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.3));
+}
+
+/* --- Navigation Links --- */
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.navbar-nav .nav-item {
+    margin-right: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    font-family: 'Playfair Display', serif; /* Font chữ độc đáo cho menu link */
+    color: var(--primary-color) !important; /* Màu xanh dương chủ đạo cho link */
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: var(--border-radius-common);
+    transition: background-color var(--transition-speed), color var(--transition-speed), box-shadow var(--transition-speed), transform var(--transition-speed);
+    text-decoration: none;
+    text-shadow: none; /* Bỏ text-shadow để phù hợp với màu sáng */
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    background-color: var(--secondary-color); /* Nền xanh dương nhạt khi hover/active */
+    color: var(--primary-color) !important; /* Giữ màu xanh dương chủ đạo */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Điều chỉnh box-shadow */
+    transform: translateY(-3px);
+}
+
+.navbar-nav .nav-link.active {
+    font-weight: 800;
+    text-shadow: none;
+}
+
+/* --- Search Form & Account Dropdown --- */
+.navbar .d-flex {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 20px;
+}
+
+.navbar .d-flex form {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.form-control {
+    font-family: 'Open Sans', sans-serif; /* Áp dụng font cho input */
+    border-radius: var(--border-radius-common);
+    padding: 0.6rem 1.4rem;
+    border: 2px solid var(--primary-color); /* Viền màu xanh dương chủ đạo */
+    box-shadow: none !important;
+    max-width: 280px;
+    flex-grow: 1;
+    min-width: 150px;
+    background-color: #fff;
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.form-control::placeholder {
+    color: #999;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.3rem rgba(0, 123, 255, 0.3) !important; /* Box-shadow focus màu xanh dương */
+}
+
+/* Nút "Tìm kiếm" */
+.btn-outline-success {
+    font-family: 'Open Sans', sans-serif; /* Áp dụng font cho nút tìm kiếm */
+    color: #ffffff;
+    background-color: var(--primary-color); /* Nền màu xanh dương chủ đạo */
+    border: 2px solid var(--primary-color); /* Viền màu xanh dương chủ đạo */
+    border-radius: var(--border-radius-common);
+    padding: 0.6rem var(--button-padding-x);
+    min-width: var(--button-min-width);
+    transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed), transform var(--transition-speed);
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-outline-success:hover {
+    background-color: #0056b3; /* Xanh dương đậm hơn khi hover */
+    color: #ffffff;
+    border-color: #0056b3;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); /* Điều chỉnh box-shadow */
+    transform: translateY(-2px);
+}
+
+/* Nút "Tài khoản" (dropdown toggle) */
+.nav-item.dropdown .dropdown-toggle {
+    font-family: 'Open Sans', sans-serif; /* Áp dụng font cho nút tài khoản */
+    background-color: var(--primary-color) !important; /* Nền màu xanh dương chủ đạo */
+    color: #ffffff !important;
+    border: 2px solid var(--primary-color); /* Viền màu xanh dương chủ đạo */
+    border-radius: var(--border-radius-common);
+    padding: 0.6rem var(--button-padding-x);
+    min-width: var(--button-min-width);
+    transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed), transform var(--transition-speed);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tinh chỉnh mũi tên dropdown */
+.nav-item.dropdown .dropdown-toggle::after {
+    margin-left: 0.6em;
+    vertical-align: 0;
+    border-top: 0.4em solid;
+    border-right: 0.4em solid transparent;
+    border-left: 0.4em solid transparent;
+    color: #ffffff;
+    display: inline-block;
+}
+
+.nav-item.dropdown .dropdown-toggle:hover {
+    background-color: #0056b3 !important; /* Xanh dương đậm hơn khi hover */
+    color: #ffffff !important;
+    border-color: #0056b3;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); /* Điều chỉnh box-shadow */
+    transform: translateY(-2px);
+}
+
+.dropdown-menu {
+    font-family: 'Open Sans', sans-serif; /* Áp dụng font cho dropdown menu */
+    border-radius: var(--border-radius-common);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); /* Điều chỉnh box-shadow */
+    border: none;
+    margin-top: 10px;
+    background-color: #fff;
+    padding: 0.5rem 0;
+}
+
+.dropdown-item {
+    color: var(--text-color);
+    padding: 0.8rem 1.2rem;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    font-size: 0.95rem;
+}
+
+.dropdown-item:hover {
+    background-color: var(--primary-color); /* Nền xanh dương khi hover */
+    color: #ffffff;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 991.98px) {
+    header {
+        padding: 0 15px;
+        min-height: 60px;
+        backdrop-filter: blur(3px) saturate(110%);
+        -webkit-backdrop-filter: blur(3px) saturate(110%);
+    }
+    body {
+        padding-top: 60px;
+    }
+    .navbar-brand img {
+        height: 48px;
+        filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1));
+    }
+    .navbar-toggler {
+        font-size: 1.6rem;
+        color: var(--primary-color);
+    }
+    .navbar-collapse {
+        margin-top: 10px;
+        border-top: 1px solid rgba(0, 123, 255, 0.3); /* Viền màu xanh dương nhạt hơn */
+        padding-top: 10px;
+        background-color: var(--header-bg-end); /* Nền collapse menu màu xanh nhạt */
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08); /* Điều chỉnh box-shadow */
+    }
+    .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .navbar-nav .nav-item {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+    .navbar-nav .nav-link {
+        font-family: 'Playfair Display', serif; /* Font chữ cho menu link trên mobile */
+        width: 100%;
+        text-align: center;
+        color: var(--primary-color) !important; /* Màu xanh dương chủ đạo trên mobile */
+        font-size: 1rem;
+        padding: 0.6rem 1rem;
+    }
+    .navbar .d-flex {
+        width: 100%;
+        flex-direction: column;
+        margin-top: 10px;
+        gap: 10px;
+    }
+    .navbar .d-flex form {
+        width: 100%;
+        flex-direction: row;
+        justify-content: center;
+    }
+    .form-control {
+        font-family: 'Open Sans', sans-serif; /* Font cho input trên mobile */
+        width: calc(100% - 90px);
+        max-width: none;
+        margin-right: 0;
+        padding: 0.5rem 1rem;
+    }
+    .btn-outline-success {
+        font-family: 'Open Sans', sans-serif; /* Font cho nút tìm kiếm trên mobile */
+        padding: 0.5rem 1rem;
+        min-width: unset;
+    }
+    .nav-item.dropdown .dropdown-toggle {
+        font-family: 'Open Sans', sans-serif; /* Font cho nút tài khoản trên mobile */
+        width: 100%;
+        text-align: center;
+        background-color: var(--primary-color) !important;
+        color: #ffffff !important;
+        padding: 0.6rem 1rem;
+        min-width: unset;
+    }
+    .nav-item.dropdown .dropdown-toggle::after {
+        border-top: 0.3em solid;
+        border-right: 0.3em solid transparent;
+        border-left: 0.3em solid transparent;
+        margin-left: 0.4rem;
+    }
+}

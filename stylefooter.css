@@ -1,0 +1,153 @@
+/* src/app/footer/footer.component.css */
+
+footer {
+    /* Nền gradient tươi mát: chuyển từ xanh dương đậm sang xanh lá cây nhẹ */
+    background: linear-gradient(135deg, #0056b3 0%, #009688 100%); 
+    color: #ffffff; /* Màu chữ tổng thể là trắng sáng */
+    text-align: left;
+    padding: 30px 0px; /* Tăng padding tổng thể một chút để có không gian */
+    margin-top: 0px; 
+    font-family: 'Poppins', sans-serif; 
+    border-top: 6px solid #20c997; /* Đường viền trên màu xanh mint tươi tắn, nổi bật */
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.2); /* Đổ bóng nhẹ nhàng hơn */
+    position: relative; 
+    overflow: hidden; 
+}
+
+/* Pseudo-element cho hiệu ứng nổi bật nhẹ nhàng */
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Hiệu ứng tỏa sáng góc với màu xanh/trắng nhẹ */
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1) 0%, transparent 50%); 
+    pointer-events: none;
+}
+
+
+/* --- CỘT & TIÊU ĐỀ --- */
+.row {
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+footer h4 {
+    margin-bottom: 12px; 
+    font-size: 1.4rem; /* Kích thước tiêu đề lớn hơn một chút để nổi bật */
+    color: #ffd700; /* Màu vàng tươi (gold) rực rỡ cho tiêu đề */
+    font-weight: 700; 
+    text-transform: uppercase;
+    letter-spacing: 1.2px; /* Tăng khoảng cách chữ nhẹ */
+    border-bottom: 3px solid #20c997; /* Đường gạch dưới tiêu đề màu xanh mint */
+    padding-bottom: 8px; 
+    position: relative;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Thêm đổ bóng chữ nhẹ cho tiêu đề */
+}
+
+
+/* --- NỘI DUNG VĂN BẢN & ICONS --- */
+footer p {
+    font-size: 0.98rem; /* Kích thước chữ lớn hơn một chút để dễ đọc */
+    line-height: 1.7; /* Khoảng cách dòng thoáng hơn */
+    color: #e0f2f7; /* Màu chữ xanh nhạt gần trắng, nổi bật trên nền đậm */
+    margin-bottom: 12px; /* Tăng khoảng cách cuối đoạn một chút */
+}
+
+footer p i {
+    color: #20c997; /* Màu icon xanh mint */
+    margin-right: 8px; /* Khoảng cách icon rõ ràng hơn */
+    font-size: 1.1rem; /* Kích thước icon lớn hơn một chút */
+}
+/* iframe bản đồ */
+iframe {
+    width: 100%;
+    height: 180px; /* Tăng chiều cao bản đồ một chút */
+    border: 0;
+    border-radius: 10px; 
+    overflow: hidden;
+    margin-top: 15px; 
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3); /* Đổ bóng phù hợp với tông màu mới */
+    transition: transform 0.3s ease-in-out;
+}
+
+
+/* --- DANH SÁCH (UL/LI) --- */
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer ul li {
+    margin-bottom: 6px; /* Tăng khoảng cách giữa các mục */
+    font-size: 0.95rem; /* Kích thước chữ lớn hơn một chút */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* Đường kẻ rõ hơn một chút */
+    padding: 10px 0; /* Tăng padding */
+    transition: background 0.3s ease-in-out, transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    border-radius: 4px;
+}
+
+.col-lg-4 ul li:last-child {
+    border-bottom: none; 
+}
+
+footer ul li a {
+    color: #e0f2f7; /* Màu link xanh nhạt gần trắng */
+    text-decoration: none;
+    display: block;
+    transition: color 0.3s ease-in-out;
+}
+
+
+
+/* Hiệu ứng hover cho toàn bộ li (áp dụng cho thẻ a bên trong cũng được) */
+.col-lg-4 ul li:hover {
+    background: rgba(110, 6, 247, 0.08); /* Nền vàng tươi trong suốt khi hover */
+    cursor: pointer;
+}
+
+
+/* --- COPYRIGHT BAR --- */
+footer + p { /* Chọn thẻ p ngay sau footer */
+    background-color: #004085; /* Màu xanh dương đậm hơn cho thanh copyright */
+    padding: 18px; /* Tăng padding một chút */
+    color: #ffffff; /* Chữ trắng sáng */
+    text-align: center;
+    font-size: 0.95rem; /* Kích thước chữ lớn hơn */
+    font-weight: 500;
+    margin-top: 0;
+    border-top: 3px solid #20c997; /* Đường viền trên màu xanh mint */
+    box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1); /* Giảm đổ bóng */
+}
+
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 991px) { /* Cho tablet và các thiết bị nhỏ hơn desktop */
+    footer {
+        padding: 30px 20px; /* Điều chỉnh padding tổng thể */
+    }
+    footer h4 {
+        font-size: 1.3rem; /* Kích thước tiêu đề nhỏ hơn */
+    }
+    footer p, footer ul li, footer ul li a {
+        font-size: 0.92rem; /* Font chữ nhỏ hơn */
+    }
+    iframe {
+        height: 200px; /* Chiều cao bản đồ trên tablet */
+    }
+    footer + p {
+        font-size: 0.9rem;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 767px) { /* Cho mobile */
+    footer .col-lg-4 {
+        margin-bottom: 30px; /* Thêm khoảng cách giữa các cột khi xếp chồng */
+    }
+    footer .col-lg-4:last-child {
+        margin-bottom: 0; /* Bỏ margin cho cột cuối cùng */
+    }
+}

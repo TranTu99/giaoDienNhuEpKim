@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="styleheader.css">
+    <link rel="stylesheet" href="stylehome.css"> <link rel="stylesheet" href="stylefooter.css">
+    <style>
+        /* --- Nút cố định (Fixed Action Buttons) --- */
+    .fixed-action-buttons {
+        position: fixed;
+        bottom: 20px; /* Khoảng cách từ dưới lên */
+        right: 20px; /* Khoảng cách từ phải sang */
+        display: flex;
+        flex-direction: column; /* Xếp các nút theo chiều dọc */
+        gap: 10px; /* Khoảng cách giữa các nút */
+        z-index: 999; /* Đảm bảo nút nằm trên các nội dung khác */
+    }
+
+    .action-button {
+        width: 50px; /* Kích thước nút */
+        height: 50px; /* Kích thước nút */
+        border-radius: 50%; /* Làm cho nút tròn */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff; /* Màu icon trắng */
+        font-size: 24px; /* Kích thước icon */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Đổ bóng cho nút */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-decoration: none; /* Bỏ gạch chân cho link */
+        border: none; /* Bỏ viền cho button */
+        cursor: pointer; /* Hiển thị con trỏ dạng pointer */
+    }
+    .action-button .icon-image {
+        width: 60%; /* Điều chỉnh kích thước ảnh bên trong nút */
+        height: 60%; /* Điều chỉnh kích thước ảnh bên trong nút */
+        object-fit: contain; /* Đảm bảo ảnh không bị méo hoặc cắt */
+    }
+
+    .action-button:hover {
+        transform: translateY(-3px); /* Hiệu ứng nhấc lên khi hover */
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Màu sắc riêng cho từng nút */
+    .zalo-button {
+        background-color: #008fcf; /* Màu xanh Zalo */
+    }
+
+    .messenger-button {
+        background-color: #0078ff; /* Màu xanh Messenger */
+    }
+
+    .call-button {
+        background-color: #28a745; /* Màu xanh lá cây cho nút gọi */
+    }
+
+    .cancel-button {
+        background-color: #dc3545; /* Màu đỏ cho nút hủy/đóng */
+    }
+        </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html"> <img src="images/Logothanhduy.png" alt="Logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Trang chủ</a> </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Giới thiệu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Sản phẩm</a> </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Liên hệ</a>
+                        </li>
+                       <li class="nav-item">
+                            <a class="nav-link" href="#">Tuyển dụng</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <form class="d-flex">
+                            <input class="form-control" type="search" placeholder="Tìm kiếm sản phẩm..."
+                                aria-label="Search">
+                            <button class="btn btn-outline-success" type="submit">Tìm kiếm</button>
+                        </form>
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Tài khoản
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                    <li><a class="dropdown-item" href="#">Đăng nhập</a></li>
+                                    <li><a class="dropdown-item" href="#">Đăng ký</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#">Thông tin cá nhân</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="cart.html"> <i class="fas fa-shopping-cart"></i> Giỏ hàng <span class="badge bg-danger" id="cart-item-count">0</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <main>
+        <section id="banner-carousel">
+            <div class="owl-carousel owl-theme" id="main-banner-carousel">
+                <div class="item">
+                    <img src="images/banner1.jpg" alt="Banner 1">
+                </div>
+                <div class="item">
+                    <img src="images/banner2.jpg" alt="Banner 3"> 
+                </div>
+            </div>
+        </section>
+
+        <section id="products-section" class="container mt-5">
+            <h2 class="text-center mb-4">Sản phẩm nổi bật</h2>
+            <div class="row justify-content-center"> 
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card h-100">
+                        <img src="images/nhuepkim.jpg" class="card-img-top" alt="Nhũ ép kim">
+                        <div class="card-body">
+                            <h5 class="card-title">Nhũ ép kim</h5>
+                            <a href="#" class="btn btn-primary mt-auto">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card h-100">
+                        <img src="images/mangbopp.png" class="card-img-top" alt="Màng bopp nhiệt có keo">
+                        <div class="card-body">
+                            <h5 class="card-title">Màng bopp nhiệt có keo</h5>
+                            <a href="#" class="btn btn-primary mt-auto">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card h-100">
+                        <img src="images/matalized.jpg" class="card-img-top" alt="Màng Matalized Pet">
+                        <div class="card-body">
+                            <h5 class="card-title">Màng Matalized Pet</h5>
+                            <a href="#" class="btn btn-primary mt-auto">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card h-100">
+                        <img src="images/maycanmangtudong.jpg" class="card-img-top" alt="Máy cán màn nhiệt tự động">
+                        <div class="card-body">
+                            <h5 class="card-title">Máy cán màn nhiệt tự động</h5>
+                            <a href="#" class="btn btn-primary mt-auto">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-3 col-md-6 col-sm-10 mb-4">
+                    <div class="row row-cols-1 g-4 justify-content-center h-100"> 
+                        <div class="col">
+                            <div class="card h-100">
+                                <img src="images/maycanmangbantudong.jpg" class="card-img-top" alt="Máy cán màn nhiệt bán tự động">
+                                <div class="card-body">
+                                    <h5 class="card-title">Máy cán màn nhiệt bán tự động</h5>
+                                    <a href="#" class="btn btn-primary mt-auto">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <img src="images/mangbaymau.jpg" class="card-img-top" alt="Màng bảy màu">
+                                <div class="card-body">
+                                    <h5 class="card-title">Màng bảy màu</h5>
+                                    <a href="#" class="btn btn-primary mt-auto">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <img src="images/mangnhietnhung.png" class="card-img-top" alt="Màng nhiệt nhung">
+                                <div class="card-body">
+                                    <h5 class="card-title">Màng nhiệt nhung</h5>
+                                    <a href="#" class="btn btn-primary mt-auto">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9 col-md-10 col-sm-12 mb-4">
+                    <section id="about-us-section">
+                <div style="
+                    position: absolute;
+                    top: 0; left: 0;
+                    width: 100%; height: 100%;
+                    background-color: rgba(250, 248, 248, 0.5); /* Giữ màu overlay */
+                    z-index: 1;
+                ">
+                </div>
+
+                    <div class="about-content-top" style="position: relative; z-index: 2; color: #000;">
+                        <h2>Công Ty TNHH TM XNK Thành Duy</h2>
+                        <p>Chào mừng quý khách đến với Công ty TNHH TM XNK Thành Duy, một trong những đơn vị hàng đầu và uy tín nhất trong lĩnh vực cung cấp vật liệu và máy móc chuyên dụng cho ngành bao bì in ấn sau in tại Việt Nam. Với nền tảng kinh nghiệm vững chắc được xây dựng qua nhiều năm hoạt động, chúng tôi tự hào là đối tác tin cậy, mang đến những giải pháp toàn diện và hiệu quả nhất cho các doanh nghiệp trong ngành.</p>
+                        <p>Chúng tôi hiểu rằng chất lượng và sự đa dạng của sản phẩm là yếu tố then chốt tạo nên sự khác biệt. Chính vì vậy, Thành Duy không ngừng tìm kiếm và nhập khẩu các dòng vật liệu cao cấp như màng BOPP nhiệt, màng bảy màu, màng Matalized PET, nhũ ép kim với đủ chủng loại, mẫu mã và kích thước, đáp ứng mọi yêu cầu khắt khe về thẩm mỹ và công năng. Bên cạnh đó, chúng tôi còn cung cấp các loại máy móc hiện đại như máy cán màng nhiệt tự động, máy cán màng nhiệt bán tự động, giúp tối ưu hóa quy trình sản xuất, nâng cao năng suất và giảm thiểu chi phí vận hành cho khách hàng.</p>
+                        <p>Sự uy tín của Thành Duy không chỉ đến từ chất lượng sản phẩm vượt trội mà còn từ dịch vụ khách hàng chuyên nghiệp, tận tâm. Chúng tôi cam kết hỗ trợ tư vấn kỹ thuật, chuyển giao công nghệ và bảo hành, bảo trì sản phẩm chu đáo, đảm bảo quý khách luôn an tâm trong suốt quá trình sử dụng. Hãy để Công ty TNHH TM XNK Thành Duy đồng hành cùng bạn trên con đường phát triển bền vững và khẳng định vị thế trong ngành bao bì in ấn.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3" style="border-color: #ecf2fa; color: #bdbec0;">Tìm hiểu thêm</a>
+                    </div>
+
+                    <div class="about-content-bottom" style="position: relative; z-index: 2;">
+                        <img src="images/vechungtoi.jpg" class="img-fluid rounded" alt="Giới thiệu về chúng tôi">
+                    </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="row">
+            <div class="col-lg-4 p-4">
+                <h4>CÔNG TY TNHH TM XNK THANH DUY</h4>
+                <p style="line-height: 2.1">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    413 Lê Văn Quới, P. Bình Trị Đông A, Q. Bình Tân, TP.HCM, Việt Nam
+                    <br />
+                    <i class="fa-solid fa-phone"></i>  08.6660.1255 - 08.6660.1955<br />
+                    <i class="fa-solid fa-envelope"></i>thanhduy.foil@gmail.com
+                </p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3230.491973146579!2d106.60318137401723!3d10.77607915920219!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752d841c8c3da1%3A0x491c57e18b72aa07!2zNDEzIMSQLiBMw6ogVsSDbiBRdeG7m2ksIELDrG5oIFRy4buLIMSQw7RuZyBBLCBCw6xuaCBUw6JuLCBI4buTIENow60gTWluaCwgVmnhu4d0IE5hbQ!5e1!3m2!1svi!2s!4v1750508305075!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    
+                </iframe>
+            </div>
+            <div class="col-lg-4 p-4">
+                <h4>VỀ CHÚNG TÔI</h4>
+                <ul>
+                    <li>Email: thanhduy.foil@gmail.com</li>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                    <li><a href="#">Đăng ký</a></li>
+                    <li><a href="#">Quên mật khẩu</a></li>
+                    <li><a href="#">Tài khoản</a></li>
+                    <li><a href="#">Nạp số dư</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 p-4">
+                <h4>HỖ TRỢ</h4>
+                <ul>
+                    <li>Hotline: 0978.511.992</li>
+                    <li><a href="#">Khắc phục lỗi không xem được sản phẩm</a></li>
+                    <li><a href="#">Hướng dẫn mua sản phẩm</a></li>
+                    <li><a href="#">Hướng dẫn đọc sản phẩm</a></li>
+                    <li><a href="#">Quy định sử dụng</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <p
+        style="
+        background-color: #1f1a16;
+        padding: 10px;
+        color: rgb(243, 237, 237);
+        text-align: center;
+        "
+    >
+        Copyrights © by nhuepkimthanhduy. All rights reserved
+    </p>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#main-banner-carousel").owlCarousel({
+                loop: true,
+                margin: 0,
+                autoplay: true,
+                autoplayTimeout:2000,
+                items: 1,
+                animateOut: 'fadeOut',
+                animateIn: 'fadeIn',
+                responsive: {
+                    0: { items: 1 },
+                    600: { items: 1 },
+                    1000: { items: 1 }
+                }
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemCountSpan = document.getElementById('cart-item-count');
+            
+            const updateCartItemCount = () => {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                if (cartItemCountSpan) {
+                    cartItemCountSpan.textContent = totalItems;
+                }
+            };
+            
+            // Cập nhật số lượng khi tải trang
+            updateCartItemCount();
+
+            // Lắng nghe sự kiện storage để cập nhật khi giỏ hàng thay đổi ở trang khác
+            window.addEventListener('storage', (event) => {
+                if (event.key === 'cart') {
+                    updateCartItemCount();
+                }
+            });
+        });
+    </script>
+
+    <div class="fixed-action-buttons">
+        <a href="https://zalo.me/yourzalonumber" target="_blank" class="action-button zalo-button" aria-label="Chat Zalo">
+            <img src="images/zalo-icon.png" alt="Zalo" class="icon-image">
+        </a>
+        <a href="https://m.me/yourfacebookpagename" target="_blank" class="action-button messenger-button" aria-label="Chat Messenger">
+            <i class="fab fa-facebook-messenger"></i>
+        </a>
+        <a href="tel:+84123456789" class="action-button call-button" aria-label="Gọi điện">
+            <i class="fas fa-phone"></i>
+        </a>
+        <button class="action-button cancel-button" aria-label="Hủy">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</body>
+
+</html>

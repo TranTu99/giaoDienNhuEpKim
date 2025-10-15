@@ -1,0 +1,204 @@
+/* --- Sản phẩm nổi bật (Products Section) --- */
+#products-section {
+    padding: 0;
+    background-color: #f8f9fa;
+}
+
+#products-section h2 {
+    margin-bottom: 10px;
+    font-size: 2rem;
+    font-family: 'Merriweather', serif;
+    font-weight: 800;
+    color: #03000a;
+}
+
+/* Quy tắc để giữ chiều cao cột đều cho hàng 4 sản phẩm đầu */
+#products-section .row.justify-content-center { /* Chỉ target hàng đầu tiên */
+    align-items: stretch; 
+    margin-bottom: 1rem; 
+}
+
+/* Quy tắc để giữ chiều cao cột đều cho hàng Về chúng tôi và 3 sản phẩm cuối */
+#products-section > .row.justify-content-center.mt-4 { 
+    align-items: stretch; /* RẤT QUAN TRỌNG: Để các cột cùng chiều cao */
+    margin-bottom: 1rem; 
+    height: auto; 
+}
+
+
+#products-section .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; /* Đảm bảo card chiếm toàn bộ chiều cao của col */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+    padding: 5px;
+}
+
+#products-section .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(248, 2, 2, 0.12);
+}
+
+#products-section .card-img-top {
+    width: 100%;
+    height: 150px; /* Chiều cao cố định cho ảnh sản phẩm lớn */
+    object-fit: cover;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+/* Riêng cho 3 sản phẩm ở cột 1/4 (col-lg-3) */
+#products-section .col-lg-3 .card-img-top {
+    height: 120px; /* Giảm chiều cao ảnh cho 3 sản phẩm cuối để cân đối hơn */
+    object-fit: cover;
+}
+
+#products-section .card-body {
+    padding: 10px;
+    text-align: center;
+}
+
+#products-section .card-title {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    color: #4504f8;
+}
+
+#products-section .btn-primary {
+    font-size: 0.8rem;
+    padding: 7px 16px;
+    border-radius: 18px;
+    margin-top: 8px;
+}
+
+
+/* --- Về chúng tôi (About Us Section) --- */
+#about-us-section {
+    height: 100%; /* Đảm bảo section chiếm toàn bộ chiều cao của col cha */
+    display: flex;
+    flex-direction: column; /* Xếp nội dung theo chiều dọc */
+    background-color: #ffffff;
+    border-radius: .25rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    padding: 0; /* Đặt padding về 0 ở đây, sẽ điều chỉnh padding cho các phần tử con */
+    position: relative;
+    overflow: hidden; 
+    /* BỎ min-height nếu có */
+}
+
+/* Ảnh nền được tạo bằng pseudo-element để tránh xung đột với ảnh vechungtoi.jpg */
+#products-section .col-lg-9 #about-us-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('images/tudeptrai.jpg') no-repeat center center / cover;
+    background-size: cover; 
+    opacity: 0.5; 
+    z-index: 1; /* Đảm bảo nó nằm dưới nội dung chính */
+}
+
+/* Đảm bảo hàng chứa 3 sản phẩm trong col-lg-3 cũng giãn nở */
+#products-section .col-lg-3.col-md-6.col-sm-10.mb-4 > .row.row-cols-1.g-4 {
+    height: 100%; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly; /* Dùng space-evenly để khoảng cách giữa các card và lề trên/dưới đều nhau hơn */
+}
+
+/* Đảm bảo các card trong 3 sản phẩm cũng giãn nở */
+#products-section .col-lg-3.col-md-6.col-sm-10.mb-4 .col > .card {
+    height: 100%; 
+}
+
+#about-us-section .about-content-top {
+    flex-grow: 1; /* Cho phép phần chữ giãn nở để chiếm không gian */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Căn giữa nội dung theo chiều dọc */
+    align-items: center; /* Căn giữa theo chiều ngang */
+    text-align: center;
+    padding: 15px; 
+    padding-bottom: 5px; /* Giữ một chút khoảng cách với ảnh dưới */
+    position: relative; 
+    z-index: 2; /* Đảm bảo nội dung nằm trên lớp phủ */
+    color: #000; 
+}
+
+#about-us-section .about-content-top h2 {
+    margin-bottom: 8px; 
+    font-size: 2rem;
+    color: #060008;
+    font-family: 'Merriweather', serif;
+}
+
+#about-us-section .about-content-top p {
+    font-size: 0.9rem;
+    line-height: 1.4; 
+    margin-bottom: 6px; 
+    color: #555;
+    font-family: 'Nunito', sans-serif;
+}
+
+#about-us-section .about-content-top .btn-outline-primary {
+    font-size: 15px;
+    padding: 7px 18px; 
+    border-radius: 18px;
+    margin-top: 8px; 
+    border-color: #f6f7f8; 
+    color: #0d6efd;
+}
+
+#about-us-section .about-content-bottom {
+    width: 100%;
+    flex-shrink: 0; /* Ngăn không cho khối này co lại quá mức */
+    position: relative;
+    z-index: 2;
+    padding: 15px; 
+    padding-top: 5px; /* Giữ một chút khoảng cách với chữ phía trên */
+    /* Quan trọng: Có thể thêm chiều cao cố định cho khối này nếu cần để kiểm soát ảnh */
+    /* height: 250px; /* Hoặc một giá trị cố định bạn thấy hợp lý để ảnh hiển thị */
+}
+
+#about-us-section .about-content-bottom img {
+    width: 100%;
+    /* Tăng chiều cao của ảnh để nó có thể kéo dài hơn */
+    height: 250px; /* Đặt một chiều cao cố định để ảnh kéo dài theo chiều dọc */
+    object-fit: cover; /* QUAN TRỌNG: Dùng 'cover' để ảnh lấp đầy không gian, có thể bị cắt chiều dọc */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: block; 
+    margin: 0 auto; 
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) { /* Cho các màn hình nhỏ hơn lg (tablet trở xuống) */
+    #products-section > .row.justify-content-center.mt-4 {
+        flex-direction: column; 
+    }
+    #products-section .col-lg-3.col-md-6.col-sm-10.mb-4,
+    #products-section .col-lg-9.col-md-10.col-sm-12.mb-4 {
+        width: 100%; 
+    }
+    #about-us-section {
+        min-height: auto; 
+        padding: 15px; 
+    }
+    #about-us-section .about-content-top {
+        padding: 15px; 
+    }
+    #about-us-section .about-content-bottom {
+        padding: 15px; 
+        padding-top: 0;
+    }
+    #about-us-section .about-content-bottom img {
+        height: auto; /* Để chiều cao tự động trên màn hình nhỏ */
+    }
+}
